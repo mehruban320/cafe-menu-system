@@ -1,0 +1,15 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Connect this repo in Render → New → Blueprint, or create a Web Service manually with the same settings.
+
+services:
+  - type: web
+    name: smart-cafe-menu
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false

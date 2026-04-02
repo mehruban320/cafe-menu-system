@@ -1,0 +1,27 @@
+{
+  "name": "smart-cafe-menu-website",
+  "version": "1.0.0",
+  "description": "Contactless Smart-Café Management System built with Node.js, Express, Socket.io, and Tailwind CSS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cafe",
+    "contactless",
+    "express",
+    "socket.io",
+    "tailwindcss"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.0",
+    "express": "^4.22.1",
+    "mongoose": "^8.9.5",
+    "socket.io": "^4.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

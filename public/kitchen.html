@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Café • Kitchen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              espresso: {
+                900: '#1b100b',
+                800: '#23120c',
+                700: '#2d190f'
+              },
+              latte: {
+                50: '#f9f0e4',
+                100: '#f5e6d3',
+                200: '#e6d0b4'
+              },
+              accent: {
+                500: '#c58a4b'
+              }
+            },
+            boxShadow: {
+              glass: '0 24px 60px rgba(0, 0, 0, 0.55)'
+            }
+          }
+        }
+      };
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+      /* Slightly increase small font sizes across kitchen portal (headings unchanged) */
+      .text-xs {
+        font-size: 1rem !important;
+      }
+      .text-sm {
+        font-size: 1.125rem !important;
+      }
+      .text-\[11px\] {
+        font-size: 15px !important;
+      }
+      .text-\[10px\] {
+        font-size: 14px !important;
+      }
+
+      /* Extra boost on mobile for clarity */
+      @media (max-width: 640px) {
+        .text-xs {
+          font-size: 1rem !important;
+        }
+        .text-sm {
+          font-size: 1.125rem !important;
+        }
+        .text-\[11px\] {
+          font-size: 15px !important;
+        }
+        .text-\[10px\] {
+          font-size: 14px !important;
+        }
+      }
+    </style>
+    <script>
+      // Tailwind CDN injects styles after load; re-inject our overrides last.
+      window.addEventListener('DOMContentLoaded', () => {
+        const id = 'font-override-smalltext';
+        if (document.getElementById(id)) return;
+        const style = document.createElement('style');
+        style.id = id;
+        style.textContent = `
+          .text-xs{font-size:1rem !important;}
+          .text-sm{font-size:1.125rem !important;}
+          .text-\\[11px\\]{font-size:15px !important;}
+          .text-\\[10px\\]{font-size:14px !important;}
+        `;
+        document.head.appendChild(style);
+      });
+    </script>
+  </head>
+  <body class="min-h-screen bg-espresso-900 text-latte-50 antialiased">
+    <div
+      class="min-h-screen flex flex-col px-4 py-4 sm:px-6 lg:px-10 lg:py-8 relative overflow-hidden"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 -top-32 h-80 sm:h-96 bg-espresso-800"
+      >
+        <div
+          class="absolute -left-32 sm:-left-40 top-10 w-72 h-72 rounded-full bg-espresso-900"
+        ></div>
+        <div
+          class="absolute -right-24 sm:-right-40 -bottom-10 w-80 h-80 rounded-full bg-espresso-700"
+        ></div>
+      </div>
+
+      <header class="relative mb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div
+            class="h-10 w-10 rounded-2xl bg-espresso-900/80 backdrop-blur-xl border border-latte-200/40 shadow-glass flex items-center justify-center"
+          >
+            <span class="text-xl font-semibold text-latte-100">👨‍🍳</span>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+              Kitchen Display
+            </h1>
+            <p class="text-xs sm:text-sm text-latte-200/80">
+              Live order tickets from all tables.
+            </p>
+          </div>
+        </div>
+        <div
+          class="px-3 py-1 rounded-full bg-espresso-900/80 border border-latte-200/40 backdrop-blur-xl text-xs sm:text-sm font-medium text-latte-100 shadow-glass"
+        >
+          ⏱️ Orders stream in real-time
+        </div>
+      </header>
+
+      <main
+        class="flex-1 rounded-3xl bg-latte-100/95 text-espresso-900 backdrop-blur-2xl border border-latte-200/80 shadow-glass p-4 sm:p-5 flex flex-col"
+      >
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <h2 class="text-base sm:text-lg font-semibold flex items-center gap-2">
+            <span>Active Tickets</span>
+            <span class="text-[13px]">⏰</span>
+          </h2>
+          <span class="text-[11px] text-cream-100/70">
+            Tap to move between states
+          </span>
+        </div>
+
+        <div
+          id="kitchen-orders"
+          class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs sm:text-sm"
+        >
+          <!-- Orders injected here -->
+        </div>
+      </main>
+
+      <section
+        class="mt-4 rounded-3xl bg-espresso-900/85 backdrop-blur-2xl border border-latte-200/40 shadow-glass p-4 sm:p-5"
+      >
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm sm:text-base font-semibold">
+            Quick Inventory Actions
+          </h2>
+          <span class="text-[11px] text-latte-200/80">
+            Hides instantly from guests
+          </span>
+        </div>
+        <div
+          id="kitchen-inventory"
+          class="flex gap-2 overflow-x-auto scrollbar-thin scrollbar-thumb-white/20 pb-1 text-[11px]"
+        >
+          <!-- Inventory chips injected here -->
+        </div>
+      </section>
+
+      <footer class="mt-3 text-[11px] text-center text-cream-100/60">
+        Kitchen Portal • Built for calm, clear service.
+      </footer>
+    </div>
+
+    <script src="/js/kitchen.js"></script>
+  </body>
+</html>
+
